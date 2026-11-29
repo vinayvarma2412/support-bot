@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "support-bot"
+version = "0.1.0"
+description = "Support answers and handoffs based on project knowledge"
+requires-python = ">=3.9"
+
+[project.optional-dependencies]
+openai = ["openai>=2,<3"]
+
+[tool.setuptools]
+packages = ["support_bot"]

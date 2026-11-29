@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ask about Least Count Rush, learn the card game rules, and download the game for Android or iOS.">
+  <title>Least Count Game Support Chat</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font: 16px/1.55 system-ui, sans-serif;
+      color: #182f29;
+      background: #eff4f0;
+      --muted: #496058;
+      --green: #155443;
+      --border: #d6e2da;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    a { color: var(--green); text-underline-offset: .2em; }
+    h1, h2, p { margin: 0; }
+    h1, h2 { line-height: 1.15; }
+    :focus-visible { outline: 3px solid #197c61; outline-offset: 3px; }
+    .masthead {
+      color: #fff;
+      background: #103c31;
+      background-image: radial-gradient(ellipse at top right, #276550, transparent 65%);
+      border-bottom: 3px solid #e4b669;
+    }
+    .masthead .wrap { padding-block: clamp(2rem, 6vw, 4rem); }
+    .wrap { width: min(100% - 2rem, 68rem); margin-inline: auto; }
+    .game-name { color: #f1c980; font-weight: 700; }
+    h1 { margin-block: .35rem .7rem; font-size: clamp(2rem, 5vw, 3.5rem); letter-spacing: -.045em; }
+    .intro { color: #e1eee7; }
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      align-items: start;
+      gap: 1.25rem;
+      margin-block: 1.5rem 2rem;
+    }
+    .panel {
+      min-width: 0;
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      background: #fff;
+      box-shadow: 0 8px 24px #15362a0a;
+    }
+    .chat-heading, #messages, .composer, .info { padding: 1rem 1.25rem; }
+    h2 { font-size: 1.2rem; }
+    #messages {
+      display: flex;
+      flex-direction: column;
+      gap: .75rem;
+      height: clamp(16rem, 42vh, 25rem);
+      overflow-y: auto;
+      background: #f6f9f6;
+      border-block: 1px solid var(--border);
+    }
+    .message {
+      align-self: flex-start;
+      max-width: min(95%, 34rem);
+      padding: .65rem .85rem;
+      border: 1px solid var(--border);
+      border-radius: .85rem;
+      background: #fff;
+      overflow-wrap: anywhere;
+    }
+    .message.user {
+      align-self: flex-end;
+      color: #fff;
+      background: var(--green);
+      border-color: var(--green);
+    }
+    .message.handoff, .message.error { background: #fff7e8; border-color: #ead4aa; }
+    .message p { margin-top: .2rem; white-space: pre-wrap; }
+    .message small { display: block; margin-top: .4rem; color: var(--muted); }
+    .examples, .store-links, .message-links { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .message-links { margin-top: .55rem; }
+    .message-links a { font-weight: 650; }
+    button, input {
+      min-height: 2.75rem;
+      padding: .45rem .75rem;
+      border: 1px solid var(--border);
+      border-radius: .6rem;
+      font: inherit;
+      color: inherit;
+      background: #fff;
+    }
+    button { cursor: pointer; }
+    button:disabled { opacity: .6; cursor: wait; }
+    .examples button {
+      background: #eef5ef;
+      color: var(--green);
+      font-size: .9rem;
+      font-weight: 600;
+    }
+    .examples button:hover:not(:disabled) { background: #dceee2; }
+    form { display: flex; gap: .5rem; margin-top: 1rem; }
+    form input { flex: 1; min-width: 0; border-color: #a9beb3; }
+    form button, .store-links a {
+      color: #fff;
+      background: var(--green);
+      border-color: var(--green);
+      font-weight: 650;
+    }
+    form button:hover:not(:disabled), .store-links a:hover { background: #103c31; }
+    #status { color: var(--muted); font-size: .9rem; }
+    #status:not(:empty) { margin-top: .6rem; }
+    .info > p, .store-links { margin-top: .65rem; }
+    .info p { color: var(--muted); }
+    .info hr { margin-block: 1.2rem; border: 0; border-top: 1px solid var(--border); }
+    .store-links a { display: inline-block; padding: .6rem .85rem; border-radius: .6rem; }
+    @media (max-width: 46rem) {
+      .layout { grid-template-columns: minmax(0, 1fr); }
+      .chat-heading, #messages, .composer, .info { padding-inline: 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <p class="game-name">Least Count Rush</p>
+      <h1>Least Count Game Support Chat</h1>
+      <p class="intro">Ask how to download the game, how to play, or how scoring works.</p>
+    </div>
+  </header>
+  <main class="wrap layout">
+    <section class="panel" aria-labelledby="chat-heading">
+      <div class="chat-heading"><h2 id="chat-heading">Ask game support</h2></div>
+      <div id="messages" role="log" aria-label="Conversation" tabindex="0">
+        <article class="message">
+          <strong>Support assistant</strong>
+          <p>Hi! What would you like to know about Least Count Rush?</p>
+        </article>
+      </div>
+      <div class="composer">
+        <div class="examples" role="group" aria-label="Suggested questions">
+          <button type="button" data-question="How do I download the game?">How to download</button>
+          <button type="button" data-question="What is Least Count Rush?">What is Least Count Rush?</button>
+          <button type="button" data-question="How do I take a turn and when can I skip drawing?">Taking a turn</button>
+          <button type="button" data-question="When can I declare and what is the wrong-show penalty?">When to declare</button>
+          <button type="button" data-question="Do my points reset after each round?">Tournament scoring</button>
+        </div>
+        <form id="chat">
+          <input id="question" aria-label="Your question" placeholder="Type your question…" maxlength="2000" required>
+          <button id="send" type="submit">Send</button>
+        </form>
+        <p id="status" role="status"></p>
+        <noscript><p>Enable JavaScript to use the support chat.</p></noscript>
+      </div>
+    </section>
+    <aside class="panel info" aria-label="Game information and downloads">
+      <h2>About the game</h2>
+      <p>Least Count Rush is a card game for 2 to 6 players. Start with seven cards and take turns discarding and drawing to lower your hand score. Aim for the lowest score in a single round or compete in a multi-round tournament.</p>
+      <hr>
+      <h2>Download the game</h2>
+      <div class="store-links">
+        <a id="android-store" href="https://play.google.com/store/apps/details?id=com.mrunknown.least_count_game">Google Play</a>
+        <a id="apple-store" href="https://apps.apple.com/in/app/least-count-rush/id6753361874">App Store</a>
+      </div>
+      <hr>
+      <h2>Contact support</h2>
+      <p>For account issues or help with a specific match, <a id="support-email" href="mailto:indirectconvey@gmail.com">email the support team</a>.</p>
+    </aside>
+  </main>
+  <script id="pages-config" type="application/json">null</script>
+  <script>
+    const messages = document.querySelector('#messages');
+    const examples = document.querySelectorAll('[data-question]');
+    const form = document.querySelector('#chat');
+    const questionInput = document.querySelector('#question');
+    const send = document.querySelector('#send');
+    const status = document.querySelector('#status');
+    const androidStore = document.querySelector('#android-store');
+    const appleStore = document.querySelector('#apple-store');
+    const supportEmail = document.querySelector('#support-email');
+    const storeLinks = [androidStore, appleStore];
+    const pages = JSON.parse(document.querySelector('#pages-config').textContent);
+    const answerUrl = pages ? (pages.apiUrl ? `${pages.apiUrl}/answer` : null) : '/answer';
+    const guideTopics = [
+      [/\b(?:tie[ds]?|zero.score)\b/i, 'Tied scores and zero-score declarations'],
+      [/\b(?:declar\w+|wrong.show)\b/i, 'Declaring and wrong-show penalty'],
+      [/\b(?:reset|carry over|scoring across rounds)\b/i, 'Scoring across rounds'],
+      [/\b(?:eliminat\w+|knocked out)\b/i, 'Elimination'],
+      [/\btournament\w*\b/i, 'Tournament setup, leaving, and winning'],
+      [/\b(?:revealed|wild\w*)\b/i, 'Revealed Joker and wild cards'],
+      [/\b(?:turns?|draw\w*|discard\w*|skip\w*)\b/i, 'Taking a turn and skipping the draw'],
+      [/\b(?:values?|worth|points?|scor\w*|jokers?)\b/i, 'Card values and hand scoring'],
+      [/\b(?:deck\w*|deal\w*|how many (?:players|cards))\b/i, 'Players, decks, and dealing'],
+      [/\b(?:tips?|strategies|strategy)\b/i, 'Tips for winning'],
+      [/\b(?:what is (?:least count(?: rush)?|the game)|about (?:least count|the game)|how (?:do (?:i|you) |to )?play|rules|objective)\b/i, 'What is Least Count Rush?'],
+    ];
+
+    function setPending(pending) {
+      send.disabled = pending;
+      examples.forEach(button => { button.disabled = pending; });
+      status.textContent = pending ? 'Waiting for a reply…' : '';
+    }
+
+    function appendMessage(label, text, kind, { section, links = [] } = {}) {
+      const message = document.createElement('article');
+      message.className = `message ${kind}`;
+
+      const heading = document.createElement('strong');
+      heading.textContent = label;
+      const content = document.createElement('p');
+      content.textContent = text;
+      message.append(heading, content);
+
+      if (links.length) {
+        const actions = document.createElement('div');
+        actions.className = 'message-links';
+        for (const source of links) {
+          const link = document.createElement('a');
+          link.href = source.href;
+          link.textContent = source === supportEmail ? 'Email support' : source.textContent;
+          actions.append(link);
+        }
+        message.append(actions);
+      }
+
+      if (section) {
+        const citation = document.createElement('small');
+        citation.textContent = `Game guide · ${section}`;
+        message.append(citation);
+      }
+
+      messages.append(message);
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    function getDownloadReply(question) {
+      const android = /\b(?:android|google play|play store)\b/i.test(question);
+      const apple = /\b(?:ios|iphone|ipad|app store)\b/i.test(question);
+      const downloadRequest = /\b(?:download(?:s|ing)?|(?:re)?install(?:ing)?|(?:app|store|game) link)\b/i.test(question)
+        || /\b(?:get|update) (?:the |this )?(?:app|game|least count(?: rush)?)\b/i.test(question)
+        || /\b(?:send|share|give)\b.*\blink\b/i.test(question)
+        || ((android || apple) && /\b(?:available|link)\b|\b(?:get|play) (?:it |the game )?on\b/i.test(question))
+        || /^(?:android|ios|iphone|ipad|google play|play store|app store)[?.!\s]*$/i.test(question);
+
+      if (!downloadRequest) return null;
+      if (android && !apple) {
+        return { text: 'Open Least Count Rush on Google Play and tap Install.', links: [androidStore] };
+      }
+      if (apple && !android) {
+        return { text: 'Open Least Count Rush in the App Store on your iPhone or iPad and tap Get.', links: [appleStore] };
+      }
+      return {
+        text: 'On Android, open Google Play and tap Install. On iPhone or iPad, open the App Store and tap Get.',
+        links: storeLinks,
+      };
+    }
+
+    function showGuideReply(question) {
+      if (!pages) return false;
+      if (/\b(?:missing|disappeared|account|transaction|yesterday|last (?:night|match))\b/i.test(question)) return false;
+      const topic = guideTopics.find(([pattern]) => pattern.test(question));
+      const section = topic?.[1];
+      if (!section || !pages.guide[section]) return false;
+
+      appendMessage('Support assistant', pages.guide[section], 'answer', {
+        section,
+        links: section === 'What is Least Count Rush?' ? storeLinks : [],
+      });
+      return true;
+    }
+
+    function showContactReply(text, kind) {
+      appendMessage('Support assistant', text, kind, { links: [supportEmail] });
+    }
+
+    examples.forEach(button => {
+      button.addEventListener('click', () => {
+        questionInput.value = button.dataset.question;
+        form.requestSubmit();
+      });
+    });
+
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      if (send.disabled) return;
+
+      const question = questionInput.value.trim();
+      if (!question) {
+        status.textContent = 'Enter a question to send a message.';
+        questionInput.focus();
+        return;
+      }
+
+      appendMessage('You', question, 'user');
+      questionInput.value = '';
+      questionInput.focus();
+      status.textContent = '';
+
+      if (/\b(?:contact|email|reach) (?:the )?(?:support|team)\b|\b(?:talk|speak) to (?:a )?(?:human|person)\b/i.test(question)) {
+        showContactReply('Use the link below to email the Least Count Rush support team.', 'answer');
+        return;
+      }
+
+      const download = getDownloadReply(question);
+      if (download) {
+        appendMessage('Support assistant', download.text, 'answer', { links: download.links });
+        return;
+      }
+
+      if (!answerUrl) {
+        if (!showGuideReply(question)) {
+          showContactReply('I couldn’t find that in the game guide. Try rephrasing or email support.', 'handoff');
+        }
+        return;
+      }
+
+      setPending(true);
+
+      try {
+        const response = await fetch(answerUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ project_id: 'least-count-rush', question }),
+        });
+        if (!response.ok) throw new Error('Support request failed');
+
+        const reply = await response.json();
+        if (reply.decision === 'handoff') {
+          showContactReply('I couldn’t answer that here. Try rephrasing your question or email the support team.', 'handoff');
+        } else if (reply.decision === 'answer' && typeof reply.message === 'string') {
+          appendMessage('Support assistant', reply.message, 'answer', {
+            section: reply.source_section,
+            links: reply.source_section === 'What is Least Count Rush?' ? storeLinks : [],
+          });
+        } else {
+          throw new Error('Unexpected support response');
+        }
+      } catch {
+        if (!showGuideReply(question)) {
+          showContactReply('The chat is unavailable right now. Please try again or email the support team.', 'error');
+          if (!questionInput.value) questionInput.value = question;
+        }
+      } finally {
+        setPending(false);
+      }
+    });
+  </script>
+</body>
+</html>
