@@ -1,4 +1,4 @@
-"""Build the public chat page and embed its game guide for GitHub Pages."""
+"""Build the game support demo for GitHub Pages."""
 
 import argparse
 import json
@@ -21,7 +21,7 @@ def build_pages(destination: Path, api_url: str) -> None:
             raise ValueError("PAGES_SUPPORT_API_URL must be a public HTTPS base URL without credentials.")
 
     guide = {}
-    for path in sorted((ROOT / "knowledge").glob("*.md")):
+    for path in sorted((ROOT / "examples" / "least-count-rush" / "knowledge").glob("*.md")):
         text = path.read_text(encoding="utf-8")
         for section in re.split(r"(?m)^##[ \t]+", text)[1:]:
             heading, _, body = section.partition("\n")

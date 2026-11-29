@@ -1,13 +1,14 @@
 import argparse
 from pathlib import Path
 
+from model_config import PROJECT_FOLDER
 from support_bot import find_passage
 
 
 def main():
     parser = argparse.ArgumentParser(description="Find a passage in a project's knowledge folder.")
     parser.add_argument("question", help="A user question, in quotes")
-    default_folder = Path(__file__).resolve().parent / "knowledge"
+    default_folder = PROJECT_FOLDER / "examples" / "board-game-cafe" / "knowledge"
     parser.add_argument("--knowledge", type=Path, default=default_folder)
     args = parser.parse_args()
 

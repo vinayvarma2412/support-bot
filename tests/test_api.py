@@ -1,9 +1,11 @@
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from unittest.mock import Mock
 
 from fastapi.testclient import TestClient
 
-from api import app, create_app
+from api import app, create_app, load_projects
 from model_config import PROJECT_FOLDER, ModelConfigurationError
 
 
@@ -11,9 +13,9 @@ class SupportBotApiTest(unittest.TestCase):
     def setUp(self):
         self.model = Mock()
         self.client = TestClient(create_app({
-            "least-count-rush": PROJECT_FOLDER / "knowledge",
+            "least-count-rush": PROJECT_FOLDER / "examples/least-count-rush/knowledge",
             "board-game-cafe": PROJECT_FOLDER / "examples/board-game-cafe/knowledge",
-        }, self.model))
+        }, self.model, default_project="least-count-rush"))
         self.addCleanup(self.client.close)
 
     def test_swagger_and_project_list(self):
@@ -27,7 +29,26 @@ class SupportBotApiTest(unittest.TestCase):
         response = self.client.get("/")
         self.assertEqual(response.status_code, 200)
         self.assertTrue(response.headers["content-type"].startswith("text/html"))
-        self.assertIn("<title>Least Count Game Support Chat</title>", response.text)
+        self.assertIn("<title>Support Chat</title>", response.text)
+        self.assertIn("<title>Least Count Game Support Chat</title>", self.client.get("/chat.html").text)
+
+    def test_custom_knowledge_collection_supports_an_unrelated_project(self):
+        with TemporaryDirectory() as folder:
+            collection = Path(folder)
+            knowledge = collection / "retail-support" / "knowledge"
+            knowledge.mkdir(parents=True)
+            (knowledge / "returns.md").write_text("## Returns\n\nReturns are accepted within 30 days.")
+
+            with TestClient(create_app(load_projects(collection), self.model)) as client:
+                self.assertEqual(client.get("/projects").json(), ["retail-support"])
+                payload = {"question": "How long do I have to make a return?"}
+                result = client.post("/search", json=payload)
+                self.assertEqual(result.json()["section"], "Returns")
+                self.assertEqual(client.post("/search", json={**payload, "project_id": "least-count-rush"}).status_code, 404)
+
+    def test_multi_project_collection_without_a_default_requires_project_id(self):
+        with TestClient(create_app(load_projects(PROJECT_FOLDER / "examples"), self.model)) as client:
+            self.assertEqual(client.post("/search", json={"question": "How long is a reservation?"}).status_code, 422)
 
     def test_pages_origin_can_submit_json_questions(self):
         origin = "https://example.github.io"

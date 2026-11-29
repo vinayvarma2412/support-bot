@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ask questions and get answers from a project's knowledge files.">
+  <title>Support Chat</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font: 16px/1.55 system-ui, sans-serif;
+      color: #182f29;
+      background: #eff4f0;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { width: min(100% - 2rem, 44rem); margin: clamp(1.5rem, 7vw, 4rem) auto; }
+    h1 { margin: 0; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.15; }
+    p { margin: .5rem 0 0; }
+    a { color: #155443; text-underline-offset: .2em; }
+    form, #messages:not(:empty) {
+      margin-top: 1.25rem;
+      padding: 1.25rem;
+      border: 1px solid #d6e2da;
+      border-radius: 1rem;
+      background: white;
+    }
+    label { display: block; font-weight: 650; }
+    label + select { margin-bottom: 1rem; }
+    select, input, button {
+      min-height: 2.75rem;
+      margin-top: .3rem;
+      padding: .4rem .7rem;
+      border: 1px solid #a9beb3;
+      border-radius: .55rem;
+      font: inherit;
+      color: inherit;
+      background: white;
+    }
+    input, select { width: 100%; }
+    button { margin-top: .85rem; color: white; background: #155443; cursor: pointer; }
+    button:disabled { opacity: .6; cursor: default; }
+    :focus-visible { outline: 3px solid #197c61; outline-offset: 3px; }
+    #messages { max-height: 26rem; overflow: auto; overflow-wrap: anywhere; }
+    article + article { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #d6e2da; }
+    article p { white-space: pre-wrap; }
+    small, #status { display: block; margin-top: .5rem; color: #496058; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Support Chat</h1>
+    <p>Choose a project and ask a question about its knowledge files.</p>
+    <form id="chat">
+      <label for="project">Project</label>
+      <select id="project" required disabled></select>
+      <label for="question">Your question</label>
+      <input id="question" maxlength="2000" required>
+      <button id="send" type="submit" disabled>Ask</button>
+      <p id="status" role="status"></p>
+      <noscript><p>Enable JavaScript to use the chat.</p></noscript>
+    </form>
+    <section id="messages" role="log" aria-label="Conversation"></section>
+    <p id="demo" hidden><a href="./chat.html">Open the Least Count Rush demo</a></p>
+  </main>
+  <script>
+    const form = document.querySelector('#chat');
+    const project = document.querySelector('#project');
+    const question = document.querySelector('#question');
+    const send = document.querySelector('#send');
+    const status = document.querySelector('#status');
+    const messages = document.querySelector('#messages');
+
+    function appendMessage(label, text, source) {
+      const article = document.createElement('article');
+      const title = document.createElement('strong');
+      title.textContent = label;
+      const content = document.createElement('p');
+      content.textContent = text;
+      article.append(title, content);
+
+      if (source) {
+        const citation = document.createElement('small');
+        citation.textContent = source;
+        article.append(citation);
+      }
+
+      messages.append(article);
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    async function loadProjects() {
+      try {
+        const response = await fetch('./projects');
+        if (!response.ok) throw new Error('Project request failed');
+        const projects = await response.json();
+        for (const id of projects) {
+          project.add(new Option(id, id));
+        }
+        document.querySelector('#demo').hidden = !projects.includes('least-count-rush');
+        if (!projects.length) {
+          status.textContent = 'No projects are configured.';
+          return;
+        }
+        project.disabled = send.disabled = false;
+      } catch {
+        status.textContent = 'Could not load the projects. Reload the page to try again.';
+      }
+    }
+
+    project.addEventListener('change', () => {
+      messages.replaceChildren();
+      status.textContent = '';
+    });
+
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      if (send.disabled) return;
+      const text = question.value.trim();
+      if (!text) {
+        status.textContent = 'Enter a question.';
+        return;
+      }
+
+      const projectId = project.value;
+      project.disabled = send.disabled = true;
+      status.textContent = 'Waiting for a reply…';
+
+      try {
+        const response = await fetch('./answer', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ project_id: projectId, question: text }),
+        });
+        if (response.status === 503) {
+          status.textContent = 'Model answers are unavailable. Check the server configuration.';
+          return;
+        }
+        if (!response.ok) throw new Error('Answer request failed');
+        const reply = await response.json();
+        const source = [reply.source_file, reply.source_section].filter(Boolean).join(' · ');
+        appendMessage('You', text);
+        if (reply.decision === 'handoff') {
+          appendMessage('Support Chat', 'This question needs human support.');
+        } else {
+          appendMessage('Support Chat', reply.message, source);
+        }
+        if (question.value.trim() === text) question.value = '';
+        status.textContent = '';
+      } catch {
+        status.textContent = 'Could not get a reply. Please try again.';
+      } finally {
+        project.disabled = send.disabled = false;
+      }
+    });
+
+    loadProjects();
+  </script>
+</body>
+</html>

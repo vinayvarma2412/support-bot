@@ -4,7 +4,7 @@ from model_config import PROJECT_FOLDER
 from support_bot.knowledge import find_passage
 
 
-KNOWLEDGE_FOLDER = PROJECT_FOLDER / "knowledge"
+KNOWLEDGE_FOLDER = PROJECT_FOLDER / "examples" / "least-count-rush" / "knowledge"
 
 
 class KnowledgeSearchTest(unittest.TestCase):

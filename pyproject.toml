@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "support-bot"
 version = "0.1.0"
-description = "Support answers and handoffs based on project knowledge"
+description = "Reusable AI support chat with project-specific knowledge retrieval and human handoff"
 requires-python = ">=3.9"
 
 [project.optional-dependencies]

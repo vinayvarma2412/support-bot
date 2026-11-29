@@ -9,7 +9,8 @@ from support_bot import answer_question
 def main():
     parser = argparse.ArgumentParser(description="Answer a question using project knowledge.")
     parser.add_argument("question", help="A user question, in quotes")
-    parser.add_argument("--knowledge", type=Path, default=PROJECT_FOLDER / "knowledge")
+    parser.add_argument("--knowledge", type=Path,
+                        default=PROJECT_FOLDER / "examples" / "board-game-cafe" / "knowledge")
     args = parser.parse_args()
 
     try:
