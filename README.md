@@ -82,6 +82,12 @@ To add live answers, run the FastAPI service on a separate public HTTPS host. Gi
 
 See the [GitHub Pages publishing guide](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) for setup details.
 
+## Deploy on Fly.io
+
+From the repository root, run `fly deploy` to build from the included Dockerfile and deploy to the app in `fly.toml`. To target a different Fly app, update the `app` setting. The image starts Uvicorn on port 8000 and serves both the chat page and API. To replace a failing generated image, deploy from this checkout without passing the old image tag.
+
+Set `OPENAI_API_KEY` in the Fly app's [secrets](https://docs.fly.io/apps/secrets) for model-backed answers. The `/projects` health check works without a model key.
+
 ## Run tests
 
 ```bash
