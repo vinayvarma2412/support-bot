@@ -15,7 +15,7 @@ cp .env.example .env
 
 Set `OPENAI_API_KEY` in `.env` or in the server environment for model-backed answers. `OPENAI_MODEL` is optional. Retrieval previews, greetings, and questions with no matching content work without a key.
 
-Open [Support Chat](http://127.0.0.1:8001/) and choose a project, or explore the [API docs](http://127.0.0.1:8001/docs). For a quick example, choose `board-game-cafe` and ask “How long is a table reservation?”
+Open the [Least Count Rush support chat](http://127.0.0.1:8001/), choose a project in the [project selector](http://127.0.0.1:8001/index.html), or explore the [API docs](http://127.0.0.1:8001/docs). For a quick example, choose `board-game-cafe` in the project selector and ask “How long is a table reservation?”
 
 ## Add your own knowledge
 

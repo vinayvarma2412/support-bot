@@ -58,10 +58,11 @@ def create_app(
             raise HTTPException(status_code=404, detail="Unknown project. See GET /projects.")
         return projects[project_id]
 
-    @app.get("/", response_class=FileResponse, include_in_schema=False)
+    @app.get("/index.html", response_class=FileResponse, include_in_schema=False)
     def chat_screen() -> FileResponse:
         return FileResponse(PROJECT_FOLDER / "index.html", media_type="text/html")
 
+    @app.get("/", response_class=FileResponse, include_in_schema=False)
     @app.get("/chat.html", response_class=FileResponse, include_in_schema=False)
     def game_demo() -> FileResponse:
         return FileResponse(PROJECT_FOLDER / "chat.html", media_type="text/html")

@@ -29,8 +29,9 @@ class SupportBotApiTest(unittest.TestCase):
         response = self.client.get("/")
         self.assertEqual(response.status_code, 200)
         self.assertTrue(response.headers["content-type"].startswith("text/html"))
-        self.assertIn("<title>Support Chat</title>", response.text)
-        self.assertIn("<title>Least Count Game Support Chat</title>", self.client.get("/chat.html").text)
+        self.assertEqual(response.content, (PROJECT_FOLDER / "chat.html").read_bytes())
+        self.assertEqual(self.client.get("/chat.html").content, response.content)
+        self.assertIn("<title>Support Chat</title>", self.client.get("/index.html").text)
 
     def test_custom_knowledge_collection_supports_an_unrelated_project(self):
         with TemporaryDirectory() as folder:
